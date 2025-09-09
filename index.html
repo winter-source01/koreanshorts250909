@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>한국 트렌딩 쇼츠 분석기 | Korea Trending Shorts Analyzer</title>
+    <meta name="description" content="한국에서 가장 인기 있는 YouTube 쇼츠 영상을 실시간으로 확인하세요">
+    
+    <!-- Preconnect to external domains for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://i.ytimg.com">
+    
+    <!-- Google Fonts - Noto Sans KR -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🎬</span>
+                    <h1 class="logo-text">한국 트렌딩 쇼츠</h1>
+                </div>
+                <div class="header-actions">
+                    <button id="refreshBtn" class="refresh-btn" aria-label="새로고침">
+                        <span class="refresh-icon">🔄</span>
+                        <span class="refresh-text">새로고침</span>
+                    </button>
+                    <div class="last-updated" id="lastUpdated">
+                        <span class="update-label">마지막 업데이트:</span>
+                        <span class="update-time">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Loading State -->
+            <div id="loadingState" class="loading-state">
+                <div class="loading-spinner"></div>
+                <p class="loading-text">인기 쇼츠를 불러오는 중...</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="errorState" class="error-state hidden">
+                <div class="error-icon">⚠️</div>
+                <h2 class="error-title">데이터를 불러올 수 없습니다</h2>
+                <p class="error-message" id="errorMessage">잠시 후 다시 시도해주세요.</p>
+                <button id="retryBtn" class="retry-btn">다시 시도</button>
+            </div>
+
+            <!-- Video Grid -->
+            <div id="videoGrid" class="video-grid hidden">
+                <!-- Video cards will be dynamically inserted here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-text">
+                    YouTube Data API v3를 사용하여 한국 지역의 인기 쇼츠를 실시간으로 분석합니다.
+                </p>
+                <div class="footer-links">
+                    <a href="https://developers.google.com/youtube/v3" target="_blank" rel="noopener noreferrer">
+                        YouTube Data API
+                    </a>
+                    <span class="separator">•</span>
+                    <a href="#" id="aboutLink">정보</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- About Modal -->
+    <div id="aboutModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>한국 트렌딩 쇼츠 분석기</h2>
+                <button id="closeModal" class="close-btn" aria-label="닫기">×</button>
+            </div>
+            <div class="modal-body">
+                <p>이 애플리케이션은 YouTube Data API v3를 사용하여 한국에서 가장 인기 있는 쇼츠 영상을 실시간으로 분석합니다.</p>
+                <h3>주요 기능:</h3>
+                <ul>
+                    <li>한국 지역 특화 쇼츠 영상 분석</li>
+                    <li>실시간 조회수 기반 순위</li>
+                    <li>반응형 모바일 우선 디자인</li>
+                    <li>5분 간격 자동 캐싱</li>
+                    <li>한국어 현지화</li>
+                </ul>
+                <p class="disclaimer">
+                    <strong>면책조항:</strong> 이 서비스는 YouTube의 공식 서비스가 아니며, 
+                    YouTube의 서비스 약관을 준수합니다.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
